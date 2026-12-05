@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>CSI Wildlife | Case One | Finding a Match</title>
+
+    <!-- styles -->
+    <link rel="stylesheet" href="css/hhmi-dna.min.css">
+    <script>
+        /* Web Font Loader v1.6.7 - (c) Adobe Systems, Google. License: Apache 2.0 */
+        WebFontConfig={google:{families:["Raleway:800,700,600,500,400:latin"]}},function(){var t=document.createElement("script");t.src=("https:"==document.location.protocol?"https":"http")+"://ajax.googleapis.com/ajax/libs/webfont/1/webfont.js",t.type="text/javascript",t.async="true";var e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(t,e)}();
+    </script>
+
+    <!-- scripts -->
+    <script src="js/hhmi-dna.polyfills.min.js"></script>
+</head>
+<body>
+<div class="remodal-bg">
+
+        <!-- menu: site navigation -->
+        <nav class="master-navigation">
+        <h1 class="site-title">CSI Wildlife</h1>
+        <a href="#menu" class="hamburger" title="Menu"><i>Show Menu</i></a>
+        <ul class="menu menu-main">
+                <li><a href="index.html"><span>CSI Wildlife</span></a></li>
+                <li><a href="one-crime-scene.html" class="is-active"><span>Case One</span></a></li>
+                <li><a href="two-crime-scene.html"><span>Case Two</span></a></li>
+                <li><a href="ivory-trade.html"><span>Ivory Trade</span></a></li>
+            </ul>
+    </nav>
+
+        <!-- menu: section navigation -->
+        <nav class="master-navigation">
+        <h2 class="section-title">Case One</h2>
+        <ul class="menu menu-secondary">
+                <li><a href="one-crime-scene.html">The Crime Scene</a></li>
+                <li><a href="one-how-dna-profiling-works.html">How DNA Profiling Works</a></li>
+                <li><a href="one-finding-a-match.html" class="is-active">Finding a Match</a></li>
+                <li class="case-one-solved"><a href="one-case-solved.html">Case Solved</a></li>
+                <li><a href="one-frequency-primer.html">Frequency Primer</a></li>
+            </ul>
+    </nav>
+
+        <!-- previous/next page links -->
+        <div class="page-prev"><a href="one-how-dna-profiling-works-review.html" title="Previous: How DNA Profiling Works">Previous Page</a></div>
+        <div class="page-next"><a href="one-finding-a-match-b.html" title="Next: Finding a Match Continued" class="is-disabled">Next Page</a></div>
+
+        <!-- page content -->
+        <main class="master-content">
+            <aside class="figure" id="finding-a-match">
+                <figure>
+                <h2>Analyzing DNA Profiles to Solve the Crime</h2>
+                <p>Below are the DNA profiles of six poached elephants plus a profile of seized ivory from an unknown elephant. Your goal is to find an exact match (which means that all the bands for all the markers are in the same positions) between the ivory sample on the far left and one of the elephants.</p>
+                <p>The names of the four STR markers used for these profiles appear at the top of the gel. Show each marker by clicking on the "+" next to its name. You can click and drag the ivory sample to make it easier to compare its DNA profile to the profiles of the other elephants.</p>
+                <p>Select the DNA profile that matches by selecting the circle below one of the elephant photos. The match must be across all the markers. If there is no <strong>confirmed</strong> match based on the available data, select the “No Match" column. Then click "Am I Right?" at the bottom of the page.</p>
+
+                <ul class="menu menu-markers">
+                    <li><a href="#marker-fh71">Marker FH71</a></li>
+                    <li><a href="#marker-fh19">Marker FH19</a></li>
+                    <li><a href="#marker-fh127">Marker FH127</a></li>
+                    <li><a href="#marker-fh67">Marker FH67</a></li>
+                </ul>
+
+                <form class="match set-a">
+                    <fieldset>
+                        <div class="row">
+                            <div class="options option-sample" id="find-my-match">
+                                <p class="text-hide">?</p>
+                                <div class="dna-markers">
+                                    <div class="marker-overlay marker-fh71"></div>
+                                    <div class="marker-overlay marker-fh19"></div>
+                                    <div class="marker-overlay marker-fh127"></div>
+                                    <div class="marker-overlay marker-fh67"></div>
+                                </div>
+                            </div>
+                            <div class="options option-1">
+                                <input type="radio" name="match" value="1" id="option-1">
+                                <label for="option-1"><span>1</span></label>
+                                <div class="dna-markers">
+                                    <div class="marker-overlay marker-fh71"></div>
+                                    <div class="marker-overlay marker-fh19"></div>
+                                    <div class="marker-overlay marker-fh127"></div>
+                                    <div class="marker-overlay marker-fh67"></div>
+                                </div>
+                            </div>
+                            <div class="options option-2">
+                                <input type="radio" name="match" value="2" id="option-2">
+                                <label for="option-2"><span>2</span></label>
+                                <div class="dna-markers">
+                                    <div class="marker-overlay marker-fh71"></div>
+                                    <div class="marker-overlay marker-fh19"></div>
+                                    <div class="marker-overlay marker-fh127"></div>
+                                    <div class="marker-overlay marker-fh67"></div>
+                                </div>
+                            </div>
+                            <div class="options option-3">
+                                <input type="radio" name="match" value="3" id="option-3">
+                                <label for="option-3"><span>3</span></label>
+                                <div class="dna-markers">
+                                    <div class="marker-overlay marker-fh71"></div>
+                                    <div class="marker-overlay marker-fh19"></div>
+                                    <div class="marker-overlay marker-fh127"></div>
+                                    <div class="marker-overlay marker-fh67"></div>
+                                </div>
+                            </div>
+                            <div class="options option-4">
+                                <input type="radio" name="match" value="4" id="option-4">
+                                <label for="option-4"><span>4</span></label>
+                                <div class="dna-markers">
+                                    <div class="marker-overlay marker-fh71"></div>
+                                    <div class="marker-overlay marker-fh19"></div>
+                                    <div class="marker-overlay marker-fh127"></div>
+                                    <div class="marker-overlay marker-fh67"></div>
+                                </div>
+                            </div>
+                            <div class="options option-5">
+                                <input type="radio" name="match" value="5" id="option-5">
+                                <label for="option-5"><span>5</span></label>
+                                <div class="dna-markers">
+                                    <div class="marker-overlay marker-fh71"></div>
+                                    <div class="marker-overlay marker-fh19"></div>
+                                    <div class="marker-overlay marker-fh127"></div>
+                                    <div class="marker-overlay marker-fh67"></div>
+                                </div>
+                            </div>
+                            <div class="options option-6">
+                                <input type="radio" name="match" value="6" id="option-6">
+                                <label for="option-6"><span>6</span></label>
+                                <div class="dna-markers">
+                                    <div class="marker-overlay marker-fh71"></div>
+                                    <div class="marker-overlay marker-fh19"></div>
+                                    <div class="marker-overlay marker-fh127"></div>
+                                    <div class="marker-overlay marker-fh67"></div>
+                                </div>
+                            </div>
+                            <div class="options option-na">
+                                <input type="radio" name="match" value="n/a" id="option-na">
+                                <label for="option-na"><span>No Match</span></label>
+                            </div>
+                        </div>
+                        <div class="quiz-message quiz-wrong">
+                            <p>Try again. Remember you are looking for an exact match across all the markers between the ivory sample and one of the elephants.</p>
+                        </div>
+                        <div class="quiz-message quiz-right">
+                            <p>Correct. Based on these data, there is no confirmed match with any of the elephants. Let's look at another group of elephants.</p>
+                        </div>
+                    </fieldset>
+                    <div class="quiz-submit">
+                        <button>Am I right?</button>
+                        <a href="one-finding-a-match-b.html" class="page-next is-disabled">Next Page</button>
+                    </div>
+                </form>
+
+            </figure>
+            </aside>
+    </main>
+
+        	<!-- page footer -->
+        <footer class="master-footer">
+        <ul class="menu menu-footer">
+                <li><a href="about.html">About</a></li>
+                <li><a href="glossary.html">Glossary</a></li>
+                <li><a href="credits.html">Credits</a></li>
+            </ul>
+        <h3 class="hhmi-logo"><a href="https://www.hhmi.org/biointeractive">HHMI BioInteractive</a></h3>
+    </footer>
+</div>
+
+<!-- menu: small screens -->
+<div class="remodal" data-remodal-id="menu">
+    <button data-remodal-action="close" class="remodal-close"></button>
+    <div class="navigation--mobile-wrapper">
+        <ul class="menu menu-mobile">
+            <li><a href="index.html">CSI Wildlife</a></li>
+            <li><a href="one-crime-scene.html">Case One</a>
+                <ul class="menu">
+                    <li><a href="one-crime-scene.html" class="is-active">The Crime Scene</a></li>
+                	<li><a href="one-how-dna-profiling-works.html">How DNA Profiling Works</a></li>
+                	<li><a href="one-finding-a-match.html">Finding a Match</a></li>
+                	<li class="case-one-solved"><a href="one-case-solved.html">Case Solved</a></li>
+                	<li><a href="one-frequency-primer.html">Frequency Primer</a></li>
+                </ul>
+            </li>
+            <li><a href="two-crime-scene.html">Case Two</a>
+                <ul class="menu">
+                    <li><a href="two-crime-scene.html">The Crime Scene</a></li>
+                	<li><a href="two-building-a-reference-map.html">Building a Reference Map</a></li>
+                	<li><a href="two-finding-a-location.html" class="is-active">Finding a Location</a></li>
+                	<li class="case-two-solved"><a href="two-solved.html">Case Solved</a></li>
+                </ul>
+            </li>
+            <li><a href="ivory-trade.html">Ivory Trade</a></li>
+            <li class="utility"><a href="about.html">About</a></li>
+            <li><a href="glossary.html">Glossary</a></li>
+            <li><a href="credits.html">Credits</a></li>
+        </ul>
+    </div>
+</div>
+
+
+
+<!-- data -->
+<script>
+    var quiz = {
+        // id: 'one-finding-a-match',
+        answers: {
+            'match': 'n/a',
+        }
+    };
+</script>
+
+<!-- libs -->
+<script src="js/hhmi-dna.libs.min.js"></script>
+
+<!-- scripts -->
+<script src="js/csi-file-cookies.js"></script>
+<script src="js/hhmi-dna.global.min.js"></script>
+<script src="js/hhmi-dna.match.min.js"></script>
+
+</body>
+</html>
