@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CSI Wildlife | Teacher Dashboard</title>
+<style>
+  :root { --brown:#735339; --dark:#5a4030; --bg:#f4f3f0; --ink:#2f2a26; --muted:#7a716a; --line:#e2ddd6;
+          --green:#2e7d32; --greenbg:#e5f2e6; --amber:#9a6700; --amberbg:#fdf1d8; --red:#b3261e; --redbg:#fbe4e2; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Raleway, "Segoe UI", Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); font-size:15px; }
+  header { background:#1d1a17; color:#e8e2d9; padding:.8rem 1.4rem; display:flex; align-items:center; gap:1rem; flex-wrap:wrap; }
+  header h1 { font-size:1.25rem; margin:0; letter-spacing:.04em; color:#d9b88f; }
+  header h1 span { color:#e8e2d9; font-weight:500; }
+  header .who { margin-left:auto; font-size:.9rem; }
+  header button, .btn { background:var(--brown); color:#fff; border:0; border-radius:6px; padding:.5rem .9rem; font:600 .9rem inherit; font-family:inherit; cursor:pointer; }
+  header button:hover, .btn:hover { background:var(--dark); }
+  .btn.light { background:#fff; color:var(--ink); border:1px solid #c9c2b9; }
+  .btn.danger { background:#fff; color:var(--red); border:1px solid var(--red); }
+  main { padding:1.2rem 1.4rem 3rem; max-width:1400px; margin:0 auto; }
+  .bar { display:flex; gap:.8rem; align-items:center; flex-wrap:wrap; margin-bottom:1rem; }
+  .bar select, .bar input { padding:.5rem .6rem; border:1px solid #c9c2b9; border-radius:6px; font:inherit; background:#fff; }
+  .bar .live { font-size:.85rem; color:var(--muted); margin-left:auto; }
+  .bar .live::before { content:""; display:inline-block; width:8px; height:8px; border-radius:50%; background:#43a047; margin-right:.4rem; vertical-align:middle; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:.8rem; margin-bottom:1.4rem; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:.9rem 1rem; }
+  .card .n { font-size:1.8rem; font-weight:700; color:var(--dark); }
+  .card .l { color:var(--muted); font-size:.85rem; }
+  h2 { font-size:1.1rem; margin:1.6rem 0 .6rem; color:var(--dark); }
+  .hint { color:var(--muted); font-size:.88rem; margin:-.3rem 0 .7rem; line-height:1.4; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  th, td { padding:.55rem .7rem; text-align:left; border-bottom:1px solid var(--line); vertical-align:middle; }
+  th { background:#ece7e0; font-size:.8rem; text-transform:uppercase; letter-spacing:.04em; color:#5b524b; white-space:nowrap; }
+  th.sortable { cursor:pointer; } th.sortable:hover { color:var(--ink); }
+  tr.student { cursor:pointer; } tr.student:hover td { background:#faf8f5; }
+  tr.open td { background:#f6f1ea; }
+  td .email { display:block; color:var(--muted); font-size:.8rem; }
+  .prog { width:110px; height:8px; background:#e8e2d9; border-radius:4px; overflow:hidden; display:inline-block; vertical-align:middle; margin-right:.4rem; }
+  .prog i { display:block; height:100%; background:var(--brown); }
+  .pill { display:inline-block; padding:.12rem .5rem; border-radius:10px; font-size:.8rem; font-weight:600; white-space:nowrap; }
+  .first { background:var(--greenbg); color:var(--green); }
+  .retry { background:var(--amberbg); color:var(--amber); }
+  .guess { background:var(--redbg); color:var(--red); }
+  .stuck { background:#eceff1; color:#455a64; }
+  .none { color:#b0a89f; }
+  .yes { color:var(--green); font-weight:700; } .no { color:#c9c2b9; }
+  .detail td { background:#fbf9f6; padding:1rem 1.2rem 1.2rem; }
+  .detail table { margin:.3rem 0 .8rem; }
+  .chips { display:flex; flex-wrap:wrap; gap:.3rem; align-items:center; }
+  .chip { display:inline-block; padding:.1rem .45rem; border-radius:5px; font-size:.8rem; border:1px solid; white-space:nowrap; }
+  .chip.ok { border-color:#81c784; background:var(--greenbg); color:var(--green); }
+  .chip.bad { border-color:#e57373; background:var(--redbg); color:var(--red); }
+  .gap { color:var(--muted); font-size:.75rem; } .gap.fast { color:var(--red); font-weight:700; }
+  .center { max-width:520px; margin:12vh auto; background:#fff; border:1px solid var(--line); border-radius:12px; padding:2rem; text-align:center; line-height:1.5; }
+  .center h2 { margin-top:0; }
+  .msg { color:var(--red); min-height:1.3em; }
+  .legend { display:flex; gap:1rem; flex-wrap:wrap; font-size:.85rem; color:var(--muted); margin:.2rem 0 .8rem; }
+  .muted { color:var(--muted); }
+  .scroll { overflow-x:auto; }
+</style>
+</head>
+<body>
+<header>
+  <h1>CSI WILDLIFE <span>&middot; Teacher Dashboard</span></h1>
+  <div class="who" id="who"></div>
+</header>
+<main id="app"><div class="center"><p>Loading&hellip;</p></div></main>
+
+<script src="js/csi-config.js"></script>
+<script src="libs/firebase/firebase-app-compat.js"></script>
+<script src="libs/firebase/firebase-auth-compat.js"></script>
+<script src="libs/firebase/firebase-firestore-compat.js"></script>
+<script src="js/csi-teacher.js"></script>
+</body>
+</html>
