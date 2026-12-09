@@ -131,7 +131,7 @@
       if (a) { counts[a.kind]++; counts.answered++; }
     });
     var solved = s.solved || {};
-    return { s: s, visited: visited, res: res, counts: counts, one: !!solved['case-one-solved'], two: !!solved['case-two-solved'] };
+    return { s: s, visited: visited, res: res, counts: counts, one: !!solved['case-one-solved'], two: !!solved['case-two-solved'], done: toDate(s.completed) };
   }
 
   /* ---------- render ---------- */
@@ -153,6 +153,7 @@
       name: function (a, b) { return (a.s.name || '').localeCompare(b.s.name || ''); },
       active: function (a, b) { return (toDate(b.s.lastSeen) || 0) - (toDate(a.s.lastSeen) || 0); },
       progress: function (a, b) { return b.visited - a.visited; },
+      done: function (a, b) { return (b.done || 0) - (a.done || 0) || (a.s.name || '').localeCompare(b.s.name || ''); },
       guess: function (a, b) { return b.counts.guess - a.counts.guess || (a.s.name || '').localeCompare(b.s.name || ''); },
       period: function (a, b) { return (a.s.period || '').localeCompare(b.s.period || '', undefined, { numeric: true }) || (a.s.name || '').localeCompare(b.s.name || ''); }
     };
@@ -171,6 +172,7 @@
       card(today, 'active today') +
       card(list.filter(function (x) { return x.one; }).length, 'solved Case One') +
       card(list.filter(function (x) { return x.two; }).length, 'solved Case Two') +
+      card(list.filter(function (x) { return x.done; }).length, 'finished the activity') +
       card(list.filter(function (x) { return x.counts.guess > 0; }).length, 'with likely guessing') + '</div>';
 
     html += '<h2>Students</h2><p class="hint">Click a student to see every answer they chose, in order, with the time between answers.</p>' +
@@ -184,7 +186,7 @@
     } else {
       html += '<div class="scroll"><table><thead><tr>' +
         th('name', 'Student') + th('period', 'Class') + th('active', 'Last active') + '<th>Now on</th>' + th('progress', 'Pages') +
-        '<th>Case 1</th><th>Case 2</th><th>Quizzes</th>' + th('guess', 'Guessing') + '</tr></thead><tbody>';
+        '<th>Case 1</th><th>Case 2</th>' + th('done', 'Finished') + '<th>Quizzes</th>' + th('guess', 'Guessing') + '</tr></thead><tbody>';
       list.forEach(function (x) {
         var c = x.counts, pct = Math.round(100 * x.visited / PAGES.length);
         html += '<tr class="student' + (openUid === x.uid ? ' open' : '') + '" data-uid="' + esc(x.uid) + '">' +
@@ -194,9 +196,10 @@
           '<td><span class="prog"><i style="width:' + pct + '%"></i></span>' + x.visited + '/' + PAGES.length + '</td>' +
           '<td class="' + (x.one ? 'yes' : 'no') + '">' + (x.one ? '✓' : '–') + '</td>' +
           '<td class="' + (x.two ? 'yes' : 'no') + '">' + (x.two ? '✓' : '–') + '</td>' +
+          '<td class="' + (x.done ? 'yes' : 'no') + '" title="' + (x.done ? esc(x.done.toLocaleString()) : '') + '">' + (x.done ? '✓ ' + x.done.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '–') + '</td>' +
           '<td>' + (c.answered ? c.first + ' of ' + c.answered + ' first try' : '<span class="none">none yet</span>') + '</td>' +
           '<td>' + (c.guess ? '<span class="pill guess">' + c.guess + ' quiz' + (c.guess > 1 ? 'zes' : '') + '</span>' : '<span class="none">–</span>') + '</td></tr>';
-        if (openUid === x.uid) html += '<tr class="detail"><td colspan="9">' + detail(x) + '</td></tr>';
+        if (openUid === x.uid) html += '<tr class="detail"><td colspan="10">' + detail(x) + '</td></tr>';
       });
       html += '</tbody></table></div>';
     }
@@ -303,13 +306,13 @@
   }
 
   function downloadCsv(list) {
-    var head = ['Name', 'Email', 'Class', 'Last active', 'Now on', 'Pages visited', 'Case One solved', 'Case Two solved'];
+    var head = ['Name', 'Email', 'Class', 'Last active', 'Now on', 'Pages visited', 'Case One solved', 'Case Two solved', 'Finished'];
     QUIZZES.forEach(function (z) { head.push(z.name + ' - result', z.name + ' - tries'); });
     var rows = [head];
     list.forEach(function (x) {
       var d = toDate(x.s.lastSeen);
       var r = [x.s.name || '', x.s.email || '', x.s.period || '', d ? d.toLocaleString() : '', x.s.lastPageTitle || '',
-               x.visited + '/' + PAGES.length, x.one ? 'yes' : 'no', x.two ? 'yes' : 'no'];
+               x.visited + '/' + PAGES.length, x.one ? 'yes' : 'no', x.two ? 'yes' : 'no', x.done ? x.done.toLocaleString() : 'no'];
       QUIZZES.forEach(function (z) { var a = x.res[z.key]; r.push(a ? RESULT[a.kind][1] : 'not answered', a ? a.tries : ''); });
       rows.push(r);
     });

@@ -24,9 +24,9 @@
   var periods = C.classPeriods || [];
   var pageKey = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
   var pageTitle = (document.title || '').replace(/^CSI Wildlife\s*\|\s*/, '') || 'Home';
-  var utilityPages = { index: 1, about: 1, glossary: 1, credits: 1 };
+  var utilityPages = { index: 1, about: 1, glossary: 1, credits: 1, done: 1 };
   var loadedAt = Date.now();
-  var user = null, ref = null, profile = null, queued = [];
+  var user = null, ref = null, profile = null, queued = [], teacherMode = false;
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -54,6 +54,7 @@
     '.csi-or{margin:.8rem 0 .3rem;color:#888;font-size:.85rem}' +
     '.csi-badge{position:fixed;left:10px;bottom:10px;z-index:9999;background:rgba(43,43,43,.92);color:#e8e2d9;border-radius:18px;padding:.35rem .8rem;font:500 .8rem Raleway,Helvetica,Arial,sans-serif;max-width:70vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
     '.csi-badge button{background:none;border:0;color:#d9b88f;cursor:pointer;font:inherit;text-decoration:underline;padding:0 0 0 .4rem}' +
+    '.csi-badge.teacher{background:rgba(115,83,57,.95)}' +
     '.csi-continue{position:fixed;left:50%;transform:translateX(-50%);bottom:70px;z-index:9998;background:#f4f3f0;color:#333;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.45);padding:.9rem 1.1rem;font-family:Raleway,Helvetica,Arial,sans-serif;display:flex;align-items:center;gap:1rem;max-width:92vw}' +
     '.csi-continue a{background:#735339;color:#fff;text-decoration:none;padding:.55rem .9rem;border-radius:6px;font-weight:600;white-space:nowrap}' +
     '.csi-continue .x{background:none;border:0;font-size:1.3rem;color:#888;cursor:pointer}';
@@ -175,7 +176,12 @@
   var badge = null;
   function renderBadge() {
     if (badge) badge.remove();
-    if (!user) {
+    if (user && teacherMode) {
+      badge = el('<div class="csi-badge teacher" title="' + esc(user.email || '') + '">Teacher view · progress not saved' +
+        '<button data-act="dash">Teacher dashboard</button><button data-act="out">Sign out</button></div>');
+      badge.querySelector('[data-act=dash]').onclick = function () { location.href = 'teacher.html'; };
+      badge.querySelector('[data-act=out]').onclick = function () { auth.signOut(); };
+    } else if (!user) {
       if (C.requireLogin) return;
       badge = el('<div class="csi-badge">Progress isn\'t being saved <button>Sign in</button></div>');
       badge.querySelector('button').onclick = function () { signInCard(); };
@@ -313,20 +319,53 @@
     });
   }
 
+  /* ---------- finishing the activity ("I'm done" -> done.html) ---------- */
+  function markCompleted() {
+    if (pageKey !== 'done' || !ref) return;
+    if (!(profile && profile.completed)) ref.set({ completed: FV.serverTimestamp() }, { merge: true });
+  }
+  function announce() {
+    var name = (profile && profile.name) || (user && user.displayName) || '';
+    try { document.dispatchEvent(new CustomEvent('csi-user', { detail: { name: name, teacher: teacherMode } })); } catch (e) {}
+  }
+
+  /* Teachers (listed in the "teachers" collection) can look through the student site:
+     nothing is recorded for them and both cases are unlocked. */
+  function checkTeacher(u) {
+    if (!u.email || !u.emailVerified) return Promise.resolve(false);
+    return db.collection('teachers').doc(u.email.toLowerCase()).get()
+      .then(function (d) { return d.exists; }, function () { return false; });
+  }
+
   /* ---------- start ---------- */
   auth.onAuthStateChanged(function (u) {
-    if (u && !domainOk(u.email)) {
-      auth.signOut();
-      signInCard('Please sign in with your school account (@' + domains.join(' or @') + ').');
-      return;
-    }
-    user = u;
     if (!u) {
-      ref = null; profile = null;
+      user = null; ref = null; profile = null; teacherMode = false;
       renderBadge();
       if (C.requireLogin) signInCard();
       return;
     }
+    checkTeacher(u).then(function (isTeacher) {
+      if (isTeacher) {
+        user = u; teacherMode = true; ref = null;
+        profile = { name: u.displayName || u.email, solved: { 'case-one-solved': true, 'case-two-solved': true } };
+        closeOverlay();
+        restoreSolved();
+        renderBadge();
+        announce();
+        return;
+      }
+      if (!domainOk(u.email)) {
+        auth.signOut();
+        signInCard('Please sign in with your school account (@' + domains.join(' or @') + ').');
+        return;
+      }
+      user = u; teacherMode = false;
+      startStudent(u);
+    });
+  });
+
+  function startStudent(u) {
     closeOverlay();
     ref = db.collection('students').doc(u.uid);
     ref.get().then(function (snap) { return snap; }, function () { return null; }).then(function (snap) {
@@ -337,7 +376,9 @@
       renderBadge();
       resendOutbox();
       queued.splice(0).forEach(saveAttempt);
+      markCompleted();
+      announce();
       if (periods.length && !(profile && profile.period)) periodCard();
     });
-  });
+  }
 })();
