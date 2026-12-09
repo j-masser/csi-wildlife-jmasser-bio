@@ -124,3 +124,5 @@ The **Quiz overview** at the bottom shows, for each question, the % correct on f
 - Opening the site from a downloaded folder (not the GitHub web address) works without sign-in and doesn't track anything.
 - A tech-savvy student could edit their *own* records using browser developer tools. They can't see or change anyone else's. Treat the dashboard as a teaching aid, not a secure exam.
 - To remove a student's data (e.g. at the end of the year), click their row → **Delete this student's data**. You can also delete their account under Authentication → Users.
+- **Teacher view of the student site:** click **View student site** on the dashboard (or the **Teacher Dashboard** link in any page's footer). When you're signed in as a teacher, nothing you do is recorded, you aren't asked for a class, and both "Case Solved" sections are unlocked so you can jump anywhere.
+- **Finishing:** the last page (Ivory Trade) has an **I'm done** button. It opens a celebration page and marks the student as finished. The dashboard's **Finished** column shows the date.

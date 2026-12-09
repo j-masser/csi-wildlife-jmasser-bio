@@ -14,6 +14,8 @@
   header h1 { font-size:1.25rem; margin:0; letter-spacing:.04em; color:#d9b88f; }
   header h1 span { color:#e8e2d9; font-weight:500; }
   header .who { margin-left:auto; font-size:.9rem; }
+  header .site-link { color:#e8e2d9; text-decoration:none; border:1px solid rgba(232,226,217,.45); border-radius:6px; padding:.45rem .85rem; font-weight:600; font-size:.9rem; }
+  header .site-link:hover { background:rgba(255,255,255,.1); }
   header button, .btn { background:var(--brown); color:#fff; border:0; border-radius:6px; padding:.5rem .9rem; font:600 .9rem inherit; font-family:inherit; cursor:pointer; }
   header button:hover, .btn:hover { background:var(--dark); }
   .btn.light { background:#fff; color:var(--ink); border:1px solid #c9c2b9; }
@@ -63,6 +65,7 @@
 <body>
 <header>
   <h1>CSI WILDLIFE <span>&middot; Teacher Dashboard</span></h1>
+  <a class="site-link" href="index.html" target="_blank" rel="noopener">View student site &#8599;</a>
   <div class="who" id="who"></div>
 </header>
 <main id="app"><div class="center"><p>Loading&hellip;</p></div></main>
